@@ -190,7 +190,7 @@ class ProjectManager: ObservableObject {
     func createThumbnail(for image: NSImage, in project: PhotoProject) -> String? {
         guard let tiffData = image.tiffRepresentation,
               let bitmapImage = NSBitmapImageRep(data: tiffData),
-              let pngData = bitmapImage.representation(using: .png, properties: [:]) else {
+              bitmapImage.representation(using: .png, properties: [:]) != nil else {
             return nil
         }
 

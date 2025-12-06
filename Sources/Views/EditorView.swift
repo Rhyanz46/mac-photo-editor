@@ -20,14 +20,21 @@ struct EditorView: View {
                 CanvasView(editorState: editorState, currentProject: appState.currentProject)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
 
-                // Adjustment Panel
-                if editorState.isAdjustmentPanelOpen {
+                // Adjustment Panel or Crop Controls
+                if editorState.isCropping {
+                    CropControls(editorState: editorState)
+                        .frame(width: 300)
+                } else if editorState.isAdjustmentPanelOpen {
                     AdjustmentPanelView(editorState: editorState)
                         .frame(width: 300)
                 }
             }
         }
         .background(Color(NSColor.controlBackgroundColor))
+        .onAppear {
+            // Connect editorState to appState
+            editorState.appState = appState
+        }
     }
 }
 

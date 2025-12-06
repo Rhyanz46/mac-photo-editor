@@ -16,21 +16,28 @@ struct CanvasView: View {
             CanvasGridView()
 
             if let currentImage = editorState.currentImage {
-                // Display loaded image
-                Image(nsImage: currentImage.image)
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
-                    .scaleEffect(editorState.imageZoom)
-                    .offset(x: editorState.imagePan.width, y: editorState.imagePan.height)
-                    .gesture(
-                        DragGesture()
-                            .onChanged { value in
-                                editorState.imagePan = CGSize(
-                                    width: editorState.imagePan.width + value.translation.width,
-                                    height: editorState.imagePan.height + value.translation.height
-                                )
-                            }
-                    )
+                // Display loaded image with crop overlay if cropping
+                ZStack {
+                    Image(nsImage: currentImage.image)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .scaleEffect(editorState.imageZoom)
+                        .offset(x: editorState.imagePan.width, y: editorState.imagePan.height)
+                        .gesture(
+                            editorState.isCropping ? nil : DragGesture()
+                                .onChanged { value in
+                                    editorState.imagePan = CGSize(
+                                        width: editorState.imagePan.width + value.translation.width,
+                                        height: editorState.imagePan.height + value.translation.height
+                                    )
+                                }
+                        )
+
+                    // Crop overlay - positioned relative to canvas
+                    if editorState.isCropping {
+                        CropOverlay(editorState: editorState)
+                    }
+                }
             } else {
                 // Empty state with drag and drop
                 DropAreaView(editorState: editorState, currentProject: currentProject)
