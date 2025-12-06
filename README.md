@@ -2,6 +2,10 @@
 
 A powerful photo editing application for macOS, optimized for Apple Silicon chips.
 
+## Screnshoots
+<img width="1800" height="1169" alt="image" src="https://github.com/user-attachments/assets/23dde80e-11f9-47f5-a71a-8bc54060c434" />
+
+
 ## Features
 
 - **Modern UI**: Clean and intuitive interface built with SwiftUI
